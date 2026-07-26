@@ -1,0 +1,27 @@
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Application</title>
+</head>
+<body>
+ <div class="form-card">  
+<form  method="POST" action="/applications/new">
+<div class="field"><label for="company_name" >Company Name</label>
+<input type="text" id="company_name" name="company_name" required></div>
+
+<div class="field"><label for="website">Website</label>
+<input type="text" id="website" name="website"></div>
+
+<div class="field"><label for="job_title">Job Title</label>
+<input type="text" name="job_title" id="job_title" required></div>
+
+<div class="field"><label for="date_applied">Date Applied</label>
+<input type="date" name="date_applied" id="date_applied" required></div>
+
+<button class="btn btn-primary" type="submit">Add Application</button>
+</form>
+</div> 
+</body>
+</html>

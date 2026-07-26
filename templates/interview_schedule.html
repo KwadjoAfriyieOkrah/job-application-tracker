@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interviewsing Schedule</title>
+</head>
+<body>
+    <h2>Scheduling interview for {{ application['job_title'] }} at {{application['name']}} </h2>
+
+    <form action="/applications/{{application.id}}/interviews" method="POST">
+
+        <div class="field"><label for="location">Location for interview</label>
+        <input type="text" id="location" name="location" required></div>
+
+
+        <div class="field"><label for="interview_type"> Interview Type</label>
+        <input type="text" id="interview_type" name="interview_type" required></div>
+
+        
+        <div class="field"><label for="interview_datetime"> interview_datetime</label>
+        <input type="datetime-local" id="interview_datetime" name="interview_datetime" required></div>
+
+        
+        <div class="field"><label for="notes"> Notes</label>
+        <input type="text" id="notes" name="notes" ></div>
+         <button class="btn btn-primary" type="submit" >Submit</button>
+    </form>
+</body>
+</html>

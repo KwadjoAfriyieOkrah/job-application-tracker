@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Edit</title>
+</head>
+<body>
+    <form method="POST" action="/applications/{{application.id}}/edit">
+    <select name="status">
+    <option value="applied" {% if application.status == 'applied' %}selected{% endif %}>Applied</option>
+    <option value="interviewing" {% if application.status == 'interviewing' %} selected{% endif %}>Interviewing</option>
+    <option value="offered" {% if application.status == 'offered' %} selected {% endif %}>Offered</option>
+    <option value="rejected" {% if application.status == 'rejected' %}selected {% endif %}>Rejected</option>
+</select>
+ <button type="submit">Update Status</button>
+</form>
+</body>
+</html>
